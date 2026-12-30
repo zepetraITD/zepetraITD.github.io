@@ -29,6 +29,18 @@
             );
         }
 
+        .version {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 8px 15px;
+            border-radius: 20px;
+            background: rgba(130, 80, 255, 0.3);
+            border: 1px solid #8657ff;
+            color: #ded7f5;
+            font-size: 16px;
+        }
+
         .container {
             display: flex;
             align-items: center;
@@ -69,6 +81,27 @@
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
         }
 
+        .stats {
+            padding: 15px;
+            border-radius: 20px;
+            background: rgba(130, 80, 255, 0.15);
+            border: 1px solid #8657ff;
+            text-align: center;
+        }
+
+        .stats p {
+            margin: 0;
+            font-size: 18px;
+        }
+
+        #visits {
+            display: block;
+            margin-top: 5px;
+            font-size: 35px;
+            font-weight: bold;
+            color: #b388ff;
+        }
+
         @media (max-width: 600px) {
             .container {
                 flex-direction: column;
@@ -84,13 +117,34 @@
 </head>
 
 <body>
+    <div class="version">v0.8</div>
+
     <div class="container">
         <div>
             <h1>Добро пожаловать!</h1>
             <p>Это мой первый сайт. Йоу ИТДшники</p>
+
+            <div class="stats">
+                <p>Количество твоих посещений</p>
+                <span id="visits">0</span>
+            </div>
         </div>
 
         <img src="image.png" class="picture" alt="Картинка сайта">
     </div>
+
+    <script>
+        let visits = localStorage.getItem("visits");
+
+        if (visits === null) {
+            visits = 0;
+        }
+
+        visits = Number(visits) + 1;
+
+        localStorage.setItem("visits", visits);
+
+        document.getElementById("visits").textContent = visits;
+    </script>
 </body>
 </html>
