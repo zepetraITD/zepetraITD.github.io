@@ -142,6 +142,74 @@
             cursor: pointer;
         }
 
+        /* Смена цветовой темы */
+
+.themes {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 20px;
+    background: var(--panel);
+    border: 1px solid var(--main);
+    text-align: center;
+}
+
+.theme-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.theme-buttons button {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    border: 2px solid white;
+    cursor: pointer;
+}
+
+body {
+    --main: #8657ff;
+    --light: #b388ff;
+    --hover: #a77bff;
+    --panel: rgba(130, 80, 255, 0.15);
+    --version-bg: rgba(130, 80, 255, 0.3);
+    --background: #31205e;
+
+    background: linear-gradient(
+        135deg,
+        #100c24,
+        var(--background),
+        #17142e
+    );
+}
+
+.version {
+    background: var(--version-bg);
+    border-color: var(--main);
+}
+
+.stats,
+.music {
+    background: var(--panel);
+    border-color: var(--main);
+}
+
+#visits {
+    color: var(--light);
+}
+
+.music button {
+    background: var(--main);
+}
+
+.music button:hover {
+    background: var(--hover);
+}
+
+.music input {
+    accent-color: var(--light);
+}
+
         @media (max-width: 600px) {
             .container {
                 flex-direction: column;
@@ -157,7 +225,7 @@
 </head>
 
 <body>
-    <div class="version">v0.7</div>
+    <div class="version">v0.8</div>
 
     <div class="container">
         <div>
@@ -189,7 +257,32 @@
                        loop>
                 </audio>
             </div>
-        </div>
+
+            <div class="themes">
+    <p>🎨 Выбери цвет сайта</p>
+
+    <div class="theme-buttons">
+        <button onclick="changeTheme('purple')"
+                style="background: #8657ff"
+                aria-label="Фиолетовый">
+        </button>
+
+        <button onclick="changeTheme('blue')"
+                style="background: #3478ed"
+                aria-label="Синий">
+        </button>
+
+        <button onclick="changeTheme('red')"
+                style="background: #e54860"
+                aria-label="Красный">
+        </button>
+
+        <button onclick="changeTheme('green')"
+                style="background: #35a66f"
+                aria-label="Зелёный">
+        </button>
+    </div>
+</div>
 
         <img src="image.png"
              class="picture"
@@ -233,7 +326,61 @@
 
         volume.oninput = function() {
             music.volume = volume.value;
-        };
+            const themes = {
+    purple: {
+        main: "#8657ff",
+        light: "#b388ff",
+        hover: "#a77bff",
+        panel: "rgba(130, 80, 255, 0.15)",
+        versionBg: "rgba(130, 80, 255, 0.3)",
+        background: "#31205e"
+    },
+
+    blue: {
+        main: "#3478ed",
+        light: "#78b5ff",
+        hover: "#6099ff",
+        panel: "rgba(52, 120, 237, 0.15)",
+        versionBg: "rgba(52, 120, 237, 0.3)",
+        background: "#153b75"
+    },
+
+    red: {
+        main: "#e54860",
+        light: "#ff8295",
+        hover: "#ff657d",
+        panel: "rgba(229, 72, 96, 0.15)",
+        versionBg: "rgba(229, 72, 96, 0.3)",
+        background: "#6b2036"
+    },
+
+    green: {
+        main: "#35a66f",
+        light: "#76e5ad",
+        hover: "#50c98b",
+        panel: "rgba(53, 166, 111, 0.15)",
+        versionBg: "rgba(53, 166, 111, 0.3)",
+        background: "#164c36"
+    }
+};
+
+function changeTheme(name) {
+    const theme = themes[name];
+    const style = document.body.style;
+
+    style.setProperty("--main", theme.main);
+    style.setProperty("--light", theme.light);
+    style.setProperty("--hover", theme.hover);
+    style.setProperty("--panel", theme.panel);
+    style.setProperty("--version-bg", theme.versionBg);
+    style.setProperty("--background", theme.background);
+
+    localStorage.setItem("theme", name);
+}
+
+const savedTheme = localStorage.getItem("theme");
+
+changeTheme(savedTheme || "purple");
     </script>
 </body>
 </html>
